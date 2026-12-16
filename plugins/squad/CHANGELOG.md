@@ -22,6 +22,12 @@ Keep it to one or two lines; link a DESIGN.md decision for anything larger.
 
 \* Same task each time: a small Celsius ↔ Fahrenheit CLI, medium effort, headless run.
 
+## 2.5.0
+
+- **Writing style for generated documents** — text the reader follows or looks up (steps, criteria,
+  the decision itself) is written in ASD-STE100 style; text the reader evaluates (rationale,
+  trade-offs, risks) stays in plain prose. See DESIGN.md D13.
+
 ## 2.4.2
 
 - **Plugin-level `README.md`** (what it does, install, usage, options, layout, cost) — the READMEs
