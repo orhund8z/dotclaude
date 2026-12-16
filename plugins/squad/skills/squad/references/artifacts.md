@@ -22,6 +22,26 @@ docs/squad/
 
 Fix-up rounds **append** a `## Round 2` section to the same `inc-NN.md` / `inc-NN-review.md`.
 
+## Writing style
+
+Applies to every document a run writes for people: `docs/squad/**`, `README.md`, `SPEC.md`, guides
+and runbooks. It does not apply to chat messages, handoff blocks, `STATE.md`, code, or commit
+messages. Choose the style **per section**, by what the reader does with the text:
+
+- **The reader follows it or looks it up** — steps, run and test instructions, acceptance criteria,
+  requirements, the decision itself in an ADR. Write in ASD-STE100 style:
+  - Procedures: imperative, one instruction per sentence, max 20 words. Put a condition or warning
+    before the step it applies to.
+  - Descriptive statements: max 25 words.
+  - Active voice, simple tenses, no contractions, one term for one thing, no noun strings longer
+    than three words.
+- **The reader evaluates it** — rationale, trade-offs, options considered, risks, threat analysis,
+  the explanation behind a review finding. Write in plain prose with no word limit. Keep each
+  reason, condition and caveat connected to the claim it qualifies.
+
+An ADR uses both: *Decision: Use Postgres.* is STE; the paragraph that says why is prose. Never drop
+a reason, condition or risk to fit the style. If the repo has its own docs style, follow that.
+
 ## STATE.md
 
 Keep it short — it is read on every resume. Personas maintain it (the orchestrator doesn't edit

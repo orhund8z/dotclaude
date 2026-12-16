@@ -177,6 +177,18 @@ blend, label it as an estimate, and point to `/cost` for the exact total. No ext
 **Why.** Honest numbers the run can measure beat precise-looking ones it can't; piggybacking on
 existing calls keeps the cost of tracking near zero.
 
+### D13 — Writing style follows what the reader does (2.5.0)
+
+**Problem.** Run instructions and decision records need to be unambiguous to a reader without the
+run's context. ASD-STE100 style helps there, but its sentence limits break up reasoning.
+
+**Decision.** Choose per section, not per file. Text the reader follows or looks up uses ASD-STE100
+style; text the reader evaluates uses plain prose with no word limit. Defined once in
+`references/artifacts.md`; the orchestrator passes it to each persona. Not a review gate.
+
+**Why.** STE on everything risks dropped conditions in threat models and trade-offs. A misapplied
+style on a README step is cheap; a lost condition on a risk is not.
+
 ## Review scorecard (2.0.0 review)
 
 | Area | 1.1.0 | 2.0.0 target |

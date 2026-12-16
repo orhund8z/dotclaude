@@ -118,6 +118,8 @@ Subagents start cold. In every call:
 - Pass `model` and `effort` from the roster, the run's **effort level**, the **mode** (e.g. `shape`,
   `poc`, `increment`, `harden`), and the **paths** to read (`docs/squad/STATE.md`, the brief, the
   current increment file) — never paste artifact contents.
+- Give it the path to `references/artifacts.md` (in this skill's base directory) and tell it to
+  write its documents per the **Writing style** section. Follow that section in the final report too.
 - Give the increment's goal and acceptance criteria by reference (`brief-v2.md#inc-2`).
 - Tell it: *no user questions mid-run — make conservative assumptions, recommend an option for
   each open point, and return them under `OPEN`.*
