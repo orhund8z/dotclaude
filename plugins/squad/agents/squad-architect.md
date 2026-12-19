@@ -25,11 +25,16 @@ The orchestrator passes a **mode** and an **effort**:
   roadmap).
 - **shape, full** — the Product Manager has written sections 1–4 of `brief-v1.md` (and the CEO a
   `direction.md`). Read them and complete sections 5–9.
+- **With the designer on** (either mode) — `docs/squad/design.md` exists before you start. Read it,
+  shape the stack to it (component library, styling approach), assign its `UX-n` requirements to
+  roadmap rows, and give UI increments the components and flows they build. Do not redo the
+  design; if it is infeasible, say so under `OPEN`. Without a designer, you decide the UI yourself,
+  keeping it simple.
 - **Depth follows effort, not team:** at low/medium recommend **one** option with a brief
   rationale and write an ADR only for a genuine, hard-to-reverse fork; at high weigh 2–3 options
   with trade-offs, write ADRs, and add the non-functional plan (cost profile, single points of
   failure) and rollout/rollback.
-- **reshape** — PoC or increment feedback changed direction. Write `brief-v(N+1).md`: keep what's
+- **reshape** — PoC or increment feedback changed direction (or the designer was added at a stop). Write `brief-v(N+1).md`: keep what's
   approved and done, revise the remaining roadmap, and list what changed at the top.
 
 ## Inputs
@@ -71,7 +76,7 @@ yet (shape, lean), create it from the kickoff answers you were given:
 ```markdown
 # Squad STATE
 - Request: <one line> · Started: <the timestamp you were given>
-- Effort: <e> · Team: <lean|full> · Profile: <p> · Stops: <chosen stop points, or none>
+- Effort: <e> · Team: <lean|full> · Designer: <on|off> · Profile: <p> · Stops: <chosen stop points, or none>
 - Branch: <squad/slug or "none (dirty tree)"> (history in `git log`) · Phase: shape
 ## Roster
 | Persona | Model | Reasoning |

@@ -14,12 +14,14 @@ h1{font-size:76px;padding-top:26px}.sub{font-size:20px;margin-top:4px}
 .mouth{position:absolute;left:21px;top:30px;width:20px;height:9px;border:3px solid var(--ink);border-top:none;border-radius:0 0 12px 12px}
 .body{width:84px;height:88px;background:var(--c);border-radius:24px 24px 0 0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:22px}
 .desk{position:absolute;bottom:0;left:30px;right:30px;height:162px;background:var(--navy);border-top:6px solid var(--indigo)}
-.labels{display:flex;justify-content:space-around;padding:22px 40px 0}
-.labels div{background:#faf8f3;border-radius:7px;width:148px;text-align:center;font-weight:700;font-size:14px;padding:8px 0;color:var(--c)}
+.labels{display:flex;justify-content:space-around;padding:22px 20px 0}
+.labels div{background:#faf8f3;border-radius:7px;width:136px;height:44px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-weight:700;font-size:14px;color:var(--c)}
 .foot{color:#c7c9f5;text-align:center;font-size:14px;margin-top:22px}
+.bot.opt{opacity:.75}.bot.opt .head{border-style:dashed}.bot.opt .body{background:repeating-linear-gradient(135deg,var(--c) 0 8px,#5fd4c8 8px 16px)}
+.labels div.opt{border:2px dashed var(--c);background:#faf8f3;font-weight:700}.labels em{display:block;font-style:normal;font-size:9px;letter-spacing:.08em;color:var(--muted);margin-top:1px}
 .t{--c:var(--teal)}.o{--c:var(--orange)}.i{--c:var(--indigo)}
 </style></head><body>
-<h1>Squad</h1><p class="sub">a software company that happens to be six AI agents</p>
+<h1>Squad</h1><p class="sub">a software company that happens to be six AI agents — plus an optional designer</p>
 <div class="track">
  <div class="ms t"><b>Shape</b><span>brief + roadmap</span></div><div class="gate">⏸ →</div>
  <div class="ms o"><b>PoC</b><span>whole flow, early</span></div><div class="gate">⏸ →</div>
@@ -30,11 +32,12 @@ h1{font-size:76px;padding-top:26px}.sub{font-size:20px;margin-top:4px}
 <div class="bots">
  <div class="bot t"><div class="ant"></div><div class="head"><div class="mouth"></div></div><div class="body">👔</div></div>
  <div class="bot t"><div class="ant"></div><div class="head"><div class="mouth"></div></div><div class="body">📋</div></div>
+ <div class="bot t opt"><div class="ant"></div><div class="head"><div class="mouth"></div></div><div class="body">🎨</div></div>
  <div class="bot t"><div class="ant"></div><div class="head"><div class="mouth"></div></div><div class="body">📐</div></div>
  <div class="bot o"><div class="ant"></div><div class="head"><div class="mouth"></div></div><div class="body">💻</div></div>
  <div class="bot i"><div class="ant"></div><div class="head"><div class="mouth"></div></div><div class="body">🔍</div></div>
  <div class="bot i"><div class="ant"></div><div class="head"><div class="mouth"></div></div><div class="body">🛡️</div></div>
 </div>
-<div class="desk"><div class="labels"><div class="t">CEO</div><div class="t">Product Manager</div><div class="t">Architect</div><div class="o" style="color:#b45309">Developer</div><div class="i">Reviewer +QA</div><div class="i">SecOps</div></div>
+<div class="desk"><div class="labels"><div class="t">CEO</div><div class="t">Product Manager</div><div class="t opt">Designer<em>OPTIONAL</em></div><div class="t">Architect</div><div class="o" style="color:#b45309">Developer</div><div class="i">Reviewer +QA</div><div class="i">SecOps</div></div>
 <p class="foot">Shape → PoC → Increments → Harden — runs through, stops where you choose</p></div>
 </body></html>

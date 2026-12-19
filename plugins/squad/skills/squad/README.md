@@ -2,9 +2,9 @@
 
 Runs an **incremental** software development lifecycle — **Shape → PoC → Increments → Harden** — as
 a small, opinionated software company. The skill is the **orchestrator**; the real work is done by
-six persona **subagents** it delegates to.
+six persona **subagents** (plus an optional designer) it delegates to.
 
-![Squad — a software company that happens to be six AI agents: Shape, PoC, Increments, Harden, with an approval between each step](./images/squad-hero.png)
+![Squad — a software company that happens to be six AI agents: Shape, PoC, Increments, Harden, with an approval between each step; an optional designer joins for UI-heavy work](./images/squad-hero.png)
 
 ## What it does
 
@@ -42,7 +42,7 @@ the brief didn't cover, a security blocker with no in-scope fix).
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Inter, Segoe UI, Helvetica, Arial, sans-serif', 'fontSize': '15px', 'primaryColor': '#ffffff', 'primaryBorderColor': '#9ca3af', 'primaryTextColor': '#1f2330', 'lineColor': '#6b7280', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart TD
     K([Kickoff<br/>one question batch:<br/>clarifications · effort · models · stop points]):::io
-    S[Shape<br/>brief + roadmap<br/>PoC first, then increments]:::shape
+    S[Shape<br/>brief + roadmap<br/>PoC first, then increments<br/>+ design.md if designer on]:::shape
     SB{{⏸ stop: brief<br/>optional}}:::stop
     P[PoC<br/>thin end-to-end slice<br/>+ one smoke check]:::build
     SP{{⏸ stop: poc<br/>optional}}:::stop
@@ -174,6 +174,14 @@ request, or at any stop point.
 | **lean** | One Architect call writes scope + design + roadmap (at `low` effort the orchestrator writes a short brief itself) | Only if the work is security/data-sensitive |
 | **full** — the whole SDLC company | CEO go/no-go → Product Manager (scope, acceptance criteria) → Architect (design + roadmap) | Always reviews in Harden; threat model in Shape if sensitive |
 
+**Designer** — an optional add-on, **off by default**, independent of effort and team. For a small
+UI (a form, a page, a component) the Architect and Developer decide. For a UI-heavy build — a
+multi-screen app, a dashboard, a design system, a brand-sensitive product — the Designer writes
+`design.md` (UX flows, screens and states, components, visual direction, accessibility
+requirements) in Shape, before the Architect. The Developer builds UI to it and the Reviewer checks
+UI diffs against it. The skill recommends it at kickoff only when the request is UI-heavy. You can
+also ask for it ("with a designer"), or add it at any stop point.
+
 **Model profile** — model / reasoning per persona. Every profile covers every persona, so any team
 works with any profile:
 
@@ -182,6 +190,7 @@ works with any profile:
 | CEO | `sonnet` / `low` | `sonnet` / `medium` | `opus` / `medium` |
 | Product Manager | `sonnet` / `medium` | `sonnet` / `high` | `opus` / `high` |
 | Architect | `sonnet` / `medium` | `sonnet` / `high` | `opus` / `high` |
+| Designer *(add-on)* | `sonnet` / `low` | `sonnet` / `medium` | `opus` / `medium` |
 | Developer | `sonnet` / `low` | `sonnet` / `medium` | `sonnet` / `high` |
 | Reviewer | `sonnet` / `low` | `sonnet` / `medium` | `sonnet` / `high` |
 | SecOps | `sonnet` / `low` | `sonnet` / `medium` | `sonnet` / `high` |
@@ -222,7 +231,7 @@ team, or the Deep profile, and a SecOps pass regardless of effort or team.
 
 ## Architecture
 
-A **single orchestrator plus six cold-start subagents**, sharing state through files in the project.
+A **single orchestrator plus six cold-start subagents (seven with the optional designer)**, sharing state through files in the project.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Inter, Segoe UI, Helvetica, Arial, sans-serif', 'fontSize': '15px', 'primaryColor': '#ffffff', 'primaryBorderColor': '#9ca3af', 'primaryTextColor': '#1f2330', 'lineColor': '#6b7280', 'edgeLabelBackground': '#ffffff'}}}%%
@@ -234,6 +243,7 @@ flowchart TB
         direction LR
         CEO["CEO<br/>go / no-go<br/>(high effort only)"]:::shape
         PM["Product Manager<br/>scope · acceptance criteria<br/>(high effort)"]:::shape
+        DES["Designer — optional<br/>UX flows · components · visual direction<br/>(off by default · UI-heavy projects)"]:::optional
         AR["Architect<br/>design + PoC/increment roadmap"]:::shape
     end
     subgraph buildTeam [Build — the only code editor]
@@ -263,6 +273,7 @@ flowchart TB
     classDef build fill:#fdf0d5,stroke:#f59e0b,stroke-width:2px,color:#78350f
     classDef review fill:#ecebfd,stroke:#4f46e5,stroke-width:2px,color:#312e81
     classDef gate fill:#ffffff,stroke:#1f2330,stroke-width:2px,color:#1f2330,font-weight:bold
+    classDef optional fill:#f7fdfc,stroke:#14b8a6,stroke-width:2px,stroke-dasharray:5 4,color:#134e4a
     classDef store fill:#f8f6f1,stroke:#9ca3af,color:#374151
     style shapeTeam fill:#f7fdfc,stroke:#14b8a6,stroke-dasharray:4 3,color:#134e4a
     style buildTeam fill:#fffbf2,stroke:#f59e0b,stroke-dasharray:4 3,color:#78350f
@@ -276,7 +287,7 @@ flowchart TB
   (`shape`, `poc`, `increment`, `fix`, `harden`), the effort, explicit `model`/`effort`, and
   **paths** to read — never pasted content. Each writes its own artifact and returns a ≤ 200-word
   handoff.
-- **Least privilege by role.** CEO/PM/Architect write docs only. The Developer is the only persona
+- **Least privilege by role.** CEO/PM/Designer/Architect write docs only. The Developer is the only persona
   with `Edit` and the only one that changes source. Reviewer and SecOps can run tests and scanners
   and write their reports under `docs/squad/`; they never edit source. Because any persona with
   `Bash` *could* write files, this last rule is enforced by instructions, not by tool permissions.
@@ -354,12 +365,13 @@ Templates and the Definition of Done are in [`references/`](./references/).
 
 ## Personas
 
-![The squad — six specialists colour-coded by tool privilege: shape (no code), build (edits code), review (reports, never edits); sonnet by default, opus only in the Deep profile](./images/squad-personas.png)
+![The squad — six specialists plus an optional, off-by-default Designer, colour-coded by tool privilege: shape (no code), build (edits code), review (reports, never edits); sonnet by default, opus only in the Deep profile](./images/squad-personas.png)
 
 | subagent | Role | Runs in |
 |---|---|---|
 | `squad-ceo` | CEO | Shape at high effort: go/no-go, what the PoC must prove |
 | `squad-product-manager` | Product Manager | Shape at high effort: scope, acceptance criteria |
+| `squad-designer` | Designer *(optional, off by default)* | Shape, before the Architect, for UI-heavy projects: UX flows, components, visual direction |
 | `squad-architect` | Architect | Shape (all of it at medium): design + PoC/increment roadmap; reshape after feedback |
 | `squad-developer` | Developer | PoC, increments (tests with each), fixes, Harden docs |
 | `squad-reviewer` | Reviewer (+ QA) | Diff-scoped review per increment; full QA in Harden |
@@ -367,7 +379,7 @@ Templates and the Definition of Done are in [`references/`](./references/).
 
 ## Install
 
-Install the `squad` plugin — it bundles this skill and the six `squad-*` personas (`../../agents/`):
+Install the `squad` plugin — it bundles this skill and the seven `squad-*` personas (six core, one optional) (`../../agents/`):
 
 ```
 /plugin marketplace add orhund8z/dotclaude      # once

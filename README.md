@@ -17,7 +17,7 @@ dotclaude/
 │   │   ├── README.md
 │   │   ├── .claude-plugin/plugin.json
 │   │   ├── skills/squad/       # orchestrator skill (+ references/, images/)
-│   │   ├── agents/squad-*.md   # the six personas
+│   │   ├── agents/squad-*.md   # the personas (six core + optional designer)
 │   │   ├── evals/              # behavioural checks for `claude plugin eval`
 │   │   ├── docs/DESIGN.md      # design rationale
 │   │   └── CHANGELOG.md        # release notes: what changed and why
@@ -46,7 +46,7 @@ Skills are modular instruction packages for [Claude Code](https://docs.anthropic
 | [job-tracker](./skills/job-tracker/) | Watches a configured company list for openings that match your profile, and discovers other companies working on your topics that are hiring. Produces a self-contained HTML report in two groups — **Tracked** and **Suggested** — with `🆕` badges for postings new since the previous run. | 🇬🇧 English |
 | [ats-job-scan](./skills/ats-job-scan/) | Company-agnostic job radar: discovers thousands of Ashby and Greenhouse job boards (Common Crawl + local seeds), fetches them through the public APIs with per-host rate limiting, keeps Munich (any work model) or remote-Germany/Europe/worldwide roles, scores fit (title, skills, stated pay vs. threshold, freshness, penalties) and writes a **dated markdown report** with `🆕` for postings new since the last scan. Standard-library Python; `--rescore` re-tunes filters in seconds. | 🇬🇧 English |
 | [mcp-builder](./skills/mcp-builder/) | Scaffolds and implements TypeScript MCP servers — shared repo layout, tool-surface design, idempotency/conflict gating, tool annotations, resilience/cost guardrails, low/medium/high effort modes, existing-convention matching, and mandatory smoke-test verification (+ committed test suite at medium/high). Can delegate implementation/review to the `squad-*` subagents. | 🇬🇧 English |
-| [squad](./plugins/squad/skills/squad/) | Runs an incremental software development lifecycle (Shape → PoC → Increments → Harden) as a six-persona software company; orchestrates the `squad-*` subagents. Shows a working end-to-end proof of concept first, then small demoable increments, each tested, reviewed and committed locally. Runs straight through by default, stops only at the checkpoints you pick at kickoff, and can park and resume later. Hybrid testing (smoke check → tests with each increment → full QA), three independent knobs — effort (depth), team (lean or the full SDLC company), model profile (Fast / Balanced / Deep, sonnet by default) — stack-agnostic, explore-the-existing-repo-first, durable `README.md`/`SPEC.md`. | 🇬🇧 English |
+| [squad](./plugins/squad/skills/squad/) | Runs an incremental software development lifecycle (Shape → PoC → Increments → Harden) as a six-persona software company (plus an optional designer for UI-heavy work); orchestrates the `squad-*` subagents. Shows a working end-to-end proof of concept first, then small demoable increments, each tested, reviewed and committed locally. Runs straight through by default, stops only at the checkpoints you pick at kickoff, and can park and resume later. Hybrid testing (smoke check → tests with each increment → full QA), three independent knobs — effort (depth), team (lean or the full SDLC company), model profile (Fast / Balanced / Deep, sonnet by default) — stack-agnostic, explore-the-existing-repo-first, durable `README.md`/`SPEC.md`. | 🇬🇧 English |
 | [storm-analyzer](./plugins/storm-analyzer/skills/storm-analyzer/) | Turns any topic into a structured, STORM-style analysis by simulating five expert perspectives, mapping contradictions, and synthesizing an executive-ready briefing with a role-tailored peer review. | 🇬🇧 English |
 
 ## Agents
@@ -58,6 +58,7 @@ inside the `squad` plugin (`plugins/squad/agents/`) and power the [squad](./plug
 |-------|------|
 | `squad-ceo` | Go/no-go on direction and what the PoC must prove (high effort only) |
 | `squad-product-manager` | Scope, requirements, acceptance criteria (high effort) |
+| `squad-designer` | Optional (off by default): UX flows, components, visual direction for UI-heavy projects |
 | `squad-architect` | Stack, architecture, and the PoC + increment roadmap |
 | `squad-developer` | PoC, increments with their tests, fixes, docs (`README.md`/`SPEC.md`) |
 | `squad-reviewer` | Diff-scoped review per increment **+ QA** (edge-case matrix, coverage) in Harden |
@@ -76,7 +77,7 @@ Three plugins are published through the `orhund8z` marketplace, defined in
 | Plugin | What you get | Try it after installing |
 |--------|--------------|-------------------------|
 | `job-evaluator` | Company / offer evaluation with a Career Value Index; guided profile setup on first use | `Evaluate Zalando` |
-| `squad` | The `squad` skill plus its six `squad:squad-*` persona agents | `Assemble the squad to build a URL shortener service` |
+| `squad` | The `squad` skill plus its `squad:squad-*` persona agents (six core, one optional) | `Assemble the squad to build a URL shortener service` |
 | `storm-analyzer` | Multi-area research briefing with contradictions and ranked findings | `/storm-analyzer:storm-analyzer Should we adopt a service mesh? \| Principal Engineer` |
 
 **1. Add the marketplace (once)**

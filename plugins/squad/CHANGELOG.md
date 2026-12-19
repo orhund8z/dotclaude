@@ -22,6 +22,22 @@ Keep it to one or two lines; link a DESIGN.md decision for anything larger.
 
 \* Same task each time: a small Celsius ↔ Fahrenheit CLI, medium effort, headless run.
 
+## 2.6.0
+
+- **Optional `squad-designer` persona (off by default)** — UI-heavy builds had no one owning the
+  experience: the Architect designs systems, and the Developer improvised screens one increment at
+  a time. The Designer writes `design.md` (UX flows, screens and states, components, visual
+  direction, `UX-n` accessibility requirements) in Shape, before the Architect. See DESIGN.md D14.
+- **A separate switch, not a team or effort setting** — a mandatory designer adds a Shape call and a
+  handoff to every run, including backend and CLI work that has no UI. It is offered at kickoff
+  only when the request is UI-heavy, or when the user asks; it can also be added at any stop
+  point. Small UI stays with the Architect and Developer.
+- **Developer builds to `design.md`; Reviewer checks against it** — a design nobody checks drifts
+  from the code. The Reviewer's increment and Harden passes gain a design-conformance check that
+  applies only when `design.md` exists.
+- **Eval: no designer by default** — a plain request must not call `squad-designer`, so the add-on
+  cannot creep into runs that never asked for it.
+
 ## 2.5.0
 
 - **Writing style for generated documents** — text the reader follows or looks up (steps, criteria,

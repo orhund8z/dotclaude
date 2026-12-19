@@ -1,7 +1,8 @@
 # squad
 
 A Claude Code plugin that builds software the way a small, disciplined product company would: a
-**six-persona squad** (CEO, Product Manager, Architect, Developer, Reviewer, SecOps) delivers your
+**six-persona squad** (CEO, Product Manager, Architect, Developer, Reviewer, SecOps, plus an optional
+Designer for UI-heavy work) delivers your
 idea **incrementally** — a working end-to-end proof of concept first, then small demoable
 increments, each tested, reviewed and committed locally.
 
@@ -60,6 +61,7 @@ or `/squad:squad <what to build>`. The kickoff batch then asks for:
 |---|---|---|
 | **Effort** | low · medium · high | Depth: low = build and run; medium = tests for the major functionality + QA pass; high = exhaustive tests, ≥ 90% coverage on critical logic, full docs |
 | **Team** | lean · full | lean = Architect plans alone (SecOps only if sensitive); full = CEO → PM → Architect, SecOps always in Harden |
+| **Designer** | off (default) · on | Add-on for UI-heavy projects: a Designer writes the UX flows, components and visual direction before the Architect plans. Off, the Architect and Developer decide the UI |
 | **Model profile** | Fast · Balanced · Deep | Which model each persona runs on (sonnet by default; Deep puts opus on CEO/PM/Architect) |
 | **Stop points** | `brief` · `poc` · `each-increment` · `build-complete` · none | Where it pauses for your answer: continue · redirect · change stop points · harden now · park |
 
@@ -69,7 +71,7 @@ The default is **no stops** — it runs to the end. A run you **park** resumes l
 ## What gets created in your project
 
 ```
-docs/squad/   STATE.md, brief-v1.md, inc-NN.md (+ -review), harden-*.md, final-report.md, adr/
+docs/squad/   STATE.md, brief-v1.md, design.md (if the designer ran), inc-NN.md (+ -review), harden-*.md, final-report.md, adr/
 README.md     how to run the thing that was built
 SPEC.md       (medium/high) what it does and the decisions behind it
 ```
@@ -81,7 +83,7 @@ SPEC.md       (medium/high) what it does and the decisions behind it
 | `skills/squad/SKILL.md` | The orchestrator: kickoff, lifecycle, stop points, park/resume, cost tracking |
 | `skills/squad/references/` | Artifact templates, definition of done per effort, model pricing |
 | `skills/squad/scripts/usage_report.py` | Generates the final report's Duration and Cost sections from `STATE.md` |
-| `agents/squad-*.md` | The six personas: `squad-ceo`, `-product-manager`, `-architect`, `-developer`, `-reviewer`, `-secops` |
+| `agents/squad-*.md` | The seven personas: `squad-ceo`, `-product-manager`, `-designer` (optional), `-architect`, `-developer`, `-reviewer`, `-secops` |
 | `evals/` | Behavioural checks for `claude plugin eval plugins/squad` |
 | `docs/DESIGN.md`, `CHANGELOG.md` | Why it is built this way; what changed in each version |
 
