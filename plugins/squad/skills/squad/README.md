@@ -38,6 +38,10 @@ Between stops it never asks — it decides, logs the decision, and reports it at
 the final report. It interrupts only for a hard stop (missing credentials, an irreversible action
 the brief didn't cover, a security blocker with no in-scope fix).
 
+![The lifecycle — Shape, PoC, Increments with a review loop, Harden; optional stops between phases; the Designer is an optional Shape step](./images/squad-lifecycle.png)
+
+The same flow with every stop point, redirect and park path (Mermaid):
+
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Inter, Segoe UI, Helvetica, Arial, sans-serif', 'fontSize': '15px', 'primaryColor': '#ffffff', 'primaryBorderColor': '#9ca3af', 'primaryTextColor': '#1f2330', 'lineColor': '#6b7280', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart TD

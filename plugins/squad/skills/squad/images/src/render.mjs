@@ -7,6 +7,7 @@ import path from 'node:path';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const images = [
   { src: 'hero.html', out: '../squad-hero.png', width: 1200, height: 675 },
+  { src: 'lifecycle.html', out: '../squad-lifecycle.png', width: 1200, height: 520 },
   { src: 'personas.html', out: '../squad-personas.png', width: 1300, height: 560 },
 ];
 

@@ -35,6 +35,7 @@ Keep it to one or two lines; link a DESIGN.md decision for anything larger.
 - **Developer builds to `design.md`; Reviewer checks against it** — a design nobody checks drifts
   from the code. The Reviewer's increment and Harden passes gain a design-conformance check that
   applies only when `design.md` exists.
+- **Lifecycle PNG restored (`images/squad-lifecycle.png`)** — 2.0.0 replaced the old lifecycle picture with a Mermaid chart only, which renders on GitHub but not in other viewers. A light PNG (Shape with the optional Designer, PoC, Increments with the review loop, Harden, the optional stops) sits above the Mermaid chart again.
 - **Eval: no designer by default** — a plain request must not call `squad-designer`, so the add-on
   cannot creep into runs that never asked for it.
 
