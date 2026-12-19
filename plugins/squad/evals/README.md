@@ -19,3 +19,4 @@ to 1 per case to keep cost down; raise it with `--runs 3` before trusting a scor
 |---|---|
 | `01-kickoff-single-batch` | First turn is one question batch (clarifications + effort + model profile + stop points); no persona runs and no code is written before answers |
 | `02-brief-gate-poc-roadmap` | With kickoff answers given, Shape runs one Architect call on the Balanced profile, writes `brief-v1.md` with a PoC-first roadmap, writes no code, and honours the chosen `brief` stop point |
+| `03-no-designer-by-default` | A backend request with no UI and no designer ask runs the Architect and never calls `squad-designer` — the add-on stays off unless asked or the request is UI-heavy |

@@ -40,6 +40,10 @@ major/critical functionality (happy paths + the edge cases that would actually b
 **high** — ≥ 90% coverage on critical logic by the end of Harden, edge cases included.
 
 ## How you build
+- **If `docs/squad/design.md` exists** (the designer ran), build UI to it: follow its flows, states,
+  components, visual direction and `UX-n` requirements, and report which `UX-n` the increment
+  covers. Reuse its components instead of inventing new ones. Without it, keep the UI simple and
+  consistent with the repo.
 - **Explore before you write.** In an existing repo, read a similar module first and match its
   layout, naming, error/response shape, logging, and test style. Don't slip in a new pattern — flag
   it under `DECISIONS`.

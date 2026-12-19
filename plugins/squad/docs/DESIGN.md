@@ -189,6 +189,26 @@ style; text the reader evaluates uses plain prose with no word limit. Defined on
 **Why.** STE on everything risks dropped conditions in threat models and trade-offs. A misapplied
 style on a README step is cheap; a lost condition on a risk is not.
 
+### D14 — The Designer is an optional add-on, off by default (2.6.0, extends D11)
+
+**Problem.** The six personas cover scope, system design, code, review and security, but nobody owns
+the user experience. On a UI-heavy build the Developer improvises each screen, and the Architect
+designs components and data flow, not flows and states. Making a designer part of every run would
+add a Shape call and a handoff to backend and CLI work that has no UI.
+
+**Decision.** A seventh persona, `squad-designer`, behind a switch that is independent of effort,
+team and profile and off by default. For small UI the Architect and Developer decide. The switch is
+recommended at kickoff only when the request is UI-heavy, accepted when the user asks, and
+addable at any stop point (Designer `reshape`, then Architect `reshape`). It runs in Shape before the
+Architect, because the roadmap must slice UI work along its flows; run in parallel, the Architect
+would cut the roadmap blind. It writes `design.md` with `UX-n` requirements that the Developer
+builds to and the Reviewer checks.
+
+**Why.** The extra handoff pays off only when the experience is a large part of the product. A
+separate switch keeps the cost with the projects that need it. The strongest counter-argument is
+drift: `design.md` is one more document that can fall out of step with the code. The `UX-n` IDs and
+the Reviewer's design-conformance check are the guard; a lean run without a designer is unchanged.
+
 ## Review scorecard (2.0.0 review)
 
 | Area | 1.1.0 | 2.0.0 target |

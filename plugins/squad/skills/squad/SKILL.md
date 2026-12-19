@@ -1,6 +1,6 @@
 ---
 name: squad
-description: Squad runs an incremental software development lifecycle (Shape → PoC → Increments → Harden) as a squad of specialised subagents (CEO, Product Manager, Architect, Developer, Reviewer, SecOps — a lean or a full team, at any effort). It shows working software early — a proof of concept first, then small demoable increments — and runs straight through to a tested, reviewed result by default, stopping only at the checkpoints the user picks at kickoff; a stopped run can be parked and resumed later ("resume the squad"). Trigger when the user wants to build a project, feature, or service end-to-end, says things like "build me…", "let's develop…", "assemble the squad on…", "run the squad on…", or asks for a planned, reviewed, tested implementation rather than a quick one-off edit.
+description: Squad runs an incremental software development lifecycle (Shape → PoC → Increments → Harden) as a squad of specialised subagents (CEO, Product Manager, Architect, Developer, Reviewer, SecOps — a lean or a full team, at any effort — plus an optional Designer for UI-heavy work). It shows working software early — a proof of concept first, then small demoable increments — and runs straight through to a tested, reviewed result by default, stopping only at the checkpoints the user picks at kickoff; a stopped run can be parked and resumed later ("resume the squad"). Trigger when the user wants to build a project, feature, or service end-to-end, says things like "build me…", "let's develop…", "assemble the squad on…", "run the squad on…", or asks for a planned, reviewed, tested implementation rather than a quick one-off edit.
 ---
 
 # Squad — the incremental SDLC orchestrator
@@ -65,11 +65,12 @@ and in the commits on the `squad/<slug>` branch.
   come from `STATE.md` — don't ask them again. With no handoff in context, one call to check the
   run still works (the demo command + test summary) is within budget.
 
-## Effort, team, and model profile — three independent knobs
+## Effort, team, and model profile — three independent knobs (plus an optional designer)
 
 **Effort** scales how much gets built and how heavy the process is. **Team** decides which personas
 run. **Profile** sets models. All three are confirmed at kickoff and can be combined freely
-(e.g. `medium` + `full` team + `Balanced`); effort preselects its usual team and profile.
+(e.g. `medium` + `full` team + `Balanced`); effort preselects its usual team and profile. The
+**designer** is an add-on switch, **off by default** (see below).
 
 | Effort | PoC | Increments | Harden | Usual team · profile |
 |---|---|---|---|---|
@@ -90,9 +91,32 @@ any profile. Pass these explicitly on **every** Agent call:
 | CEO | `sonnet` / `low` | `sonnet` / `medium` | `opus` / `medium` |
 | Product Manager | `sonnet` / `medium` | `sonnet` / `high` | `opus` / `high` |
 | Architect | `sonnet` / `medium` | `sonnet` / `high` | `opus` / `high` |
+| Designer *(add-on)* | `sonnet` / `low` | `sonnet` / `medium` | `opus` / `medium` |
 | Developer | `sonnet` / `low` | `sonnet` / `medium` | `sonnet` / `high` |
 | Reviewer | `sonnet` / `low` | `sonnet` / `medium` | `sonnet` / `high` |
 | SecOps | `sonnet` / `low` | `sonnet` / `medium` | `sonnet` / `high` |
+
+### Designer — optional, off by default
+
+The Designer (`squad-designer`) writes `design.md` — UX flows, screens and states, components, visual
+direction, accessibility requirements — so a UI-heavy build gets one coherent experience instead of
+screen-by-screen improvisation. It is a separate switch, independent of effort, team and profile.
+It costs one more Shape call and a handoff, which is wasted on work that has no real UI.
+
+- **Off (default).** The Architect and Developer decide the UI. This covers backend, API and CLI
+  work, and small UI: a form, a page, a component.
+- **On** when the user asks ("with a designer", "design the UX first"), or when the request is
+  UI-heavy: the main deliverable is a multi-screen app, a dashboard, a design system, or a
+  brand-sensitive product. The kickoff question for **team** then offers *+ designer* as a
+  recommended option. If the request is not UI-heavy, do **not** raise the designer at all.
+- **Enabled later.** At the `brief` stop, or any other stop, "add a designer" is a staffing change:
+  call the Designer in `reshape` mode, then the Architect in `reshape` mode to tie UI increments
+  to `design.md`; then continue.
+
+When on, the Designer runs in Shape **after** the Product Manager (full team) or straight from the
+kickoff answers (lean team), and **before** the Architect. The Architect assigns the `UX-n`
+requirements to roadmap rows; the Developer builds UI increments to `design.md`; the Reviewer checks
+UI diffs against it. Store `Designer: on|off` in `STATE.md`.
 
 - **Effort ≠ risk.** Auth, payments, PII, data loss, irreversible migrations → recommend `high`
   effort or at least the **full** team or **Deep** profile at kickoff, and SecOps in Harden
@@ -107,9 +131,9 @@ any profile. Pass these explicitly on **every** Agent call:
 ## Personas (subagents)
 
 `squad:squad-ceo` (go/no-go, full team) · `squad:squad-product-manager` (scope, full team) ·
-`squad:squad-architect` (design + roadmap) · `squad:squad-developer` (PoC, increments, fixes,
-docs) · `squad:squad-reviewer` (diff review per increment, Harden QA) · `squad:squad-secops`
-(threat model, Harden). The `squad:` prefix is the plugin namespace; if the personas were installed
+`squad:squad-designer` (UX and visual design, optional) · `squad:squad-architect` (design +
+roadmap) · `squad:squad-developer` (PoC, increments, fixes, docs) · `squad:squad-reviewer` (diff
+review per increment, Harden QA) · `squad:squad-secops` (threat model, Harden). The `squad:` prefix is the plugin namespace; if the personas were installed
 standalone into `~/.claude/agents/`, pass `subagent_type` exactly as the Agent tool lists it.
 
 ### Invoking a persona — keep it lean
@@ -156,7 +180,8 @@ logged (shown at the next stop, or in the final report) · `changes-requested` �
    *all sonnet* / *Deep* / *customise*) · **stop points** (multi-select: `brief`, `poc`,
    `each-increment`, `build-complete`; default none — "run through to the final report").
    **Team** rides in the effort question as options (e.g. *medium · lean (Recommended)* / *medium ·
-   full team* / *low* / *high · full*; "Other" covers any other combination).
+   full team* / *low* / *high · full*; "Other" covers any other combination). For a UI-heavy
+   request, add *+ designer* to the recommended option (see Designer); otherwise leave it out.
    Don't ask what the request already answers — state it as an assumption.
 3. Recommend `/model sonnet` or `/model opus` for the session per the profile.
 4. **Record the start.** Right after the answers, one Bash call —
@@ -169,8 +194,9 @@ logged (shown at the next stop, or in the final report) · `changes-requested` �
    together with the brief. If `STATE.md` already exists and isn't `done`, this is a **resume**
    (see Park and resume) — skip the kickoff questions.
 
-### 1. Shape — one or two steps
-Produce `docs/squad/brief-v1.md`: goal, scope in/out, requirements, acceptance criteria,
+### 1. Shape — one to three steps
+With the designer on, `squad-designer` runs first (after the PM on the full team) and writes
+`design.md`; the Architect reads it. Produce `docs/squad/brief-v1.md`: goal, scope in/out, requirements, acceptance criteria,
 architecture & stack, **roadmap**, test strategy, assumptions & decisions, risks
 (template: `references/artifacts.md`). Who writes it depends on the team (table above).
 
@@ -182,7 +208,7 @@ The **roadmap** is the heart of the brief:
   the tests it adds, and its demo command.
 
 **Stop point `brief`** (if chosen): present the summary, the roadmap table, and the assumptions.
-Staffing changes: the next persona updates the roster in `STATE.md` — no Architect re-run. Scope
+Staffing changes: the next persona updates the roster in `STATE.md` — no Architect re-run (adding the designer is the exception: see Designer). Scope
 or roadmap changes: loop back to the Architect (or the PM with the full team), then re-present.
 
 ### 2. PoC — show the whole flow early
@@ -299,7 +325,7 @@ comparison: they start from a small, fresh context. Hold yourself to this budget
 | Step | Your calls |
 |---|---|
 | Kickoff | 0–1 (a quick look at the repo, if there is one), the question batch, then 1 (the start-time call) |
-| Shape | 1 per persona that runs (1 with the lean team) |
+| Shape | 1 per persona that runs (1 with the lean team; +1 with the designer on) |
 | PoC | 1 Developer call + 1 commit call |
 | Each increment | 1 Developer + 1 Reviewer call (+ 2 per fix round) + 1 commit call |
 | Harden | 1 Reviewer call (+ SecOps in the same message) + 1 Developer call (+ re-check) + 1 commit call |

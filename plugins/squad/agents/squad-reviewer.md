@@ -23,7 +23,9 @@ The orchestrator passes a **mode**, the **effort**, and the paths to read:
   - the increment's tests are honest (negative paths, meaningful assertions, nothing skipped) and
     earlier tests are still green — run the suite once;
   - correctness, input validation, error handling, and **repo conformance** for the changed code;
-  - the demo command in `inc-NN.md` actually works.
+  - the demo command in `inc-NN.md` actually works;
+  - if `docs/squad/design.md` exists, UI changes follow it — the flows, states and `UX-n`
+    requirements this increment covers.
   Skip the full checklist; flag only what matters for this slice. Write `inc-NN-review.md`.
 - **harden** — the whole system, run in parallel with SecOps. Run the full suite **and coverage**;
   build the **edge-case matrix** for critical functionality (boundary, empty/null, error,
@@ -46,6 +48,9 @@ your report only if asked, otherwise return it in the handoff.
   alert, not just a log line.
 - **Accessibility / i18n** — for UI work: keyboard navigation, semantic markup/ARIA, contrast,
   externalized strings where locales are supported.
+- **Design conformance** — only when `design.md` exists: built screens, states, components and
+  visual direction match it; each `UX-n` has a test or a stated manual check. A drift without a
+  recorded reason is a finding.
 - **Validation & errors** — inputs validated; null/empty handled; no swallowed exceptions.
 - **Data** — transactions where needed; no N+1; indexes; pagination; no `SELECT *`.
 - **Performance & concurrency** — parallelisable awaits, redundant calls, caching; races,
