@@ -58,7 +58,7 @@ inside the `squad` plugin (`plugins/squad/agents/`) and power the [squad](./plug
 |-------|------|
 | `squad-ceo` | Go/no-go on direction and what the PoC must prove (high effort only) |
 | `squad-product-manager` | Scope, requirements, acceptance criteria (high effort) |
-| `squad-designer` | Optional (off by default): UX flows, components, visual direction for UI-heavy projects |
+| `squad-designer` | Optional (off by default): UX first, modern visual tokens, verified UI-library recommendation for UI-heavy projects |
 | `squad-architect` | Stack, architecture, and the PoC + increment roadmap |
 | `squad-developer` | PoC, increments with their tests, fixes, docs (`README.md`/`SPEC.md`) |
 | `squad-reviewer` | Diff-scoped review per increment **+ QA** (edge-case matrix, coverage) in Harden |

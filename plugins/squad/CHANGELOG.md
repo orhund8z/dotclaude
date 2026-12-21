@@ -22,6 +22,30 @@ Keep it to one or two lines; link a DESIGN.md decision for anything larger.
 
 \* Same task each time: a small Celsius ↔ Fahrenheit CLI, medium effort, headless run.
 
+## 2.7.0
+
+- **Designer is UX first** — the 2.6.0 Designer listed flows but gave no order of work, so a model
+  could pick colors before the journey was settled. It now works in a fixed order (user and goal →
+  shortest path → information architecture → states and recovery → only then the look), checks each
+  flow against six usability rules, and writes real microcopy. `design.md` gains an information
+  architecture section and checkable usability targets (for example a step-count limit) as `UX-n`.
+- **Modern, clean look with a token set** — "visual direction" was one line. It now defines color
+  roles (one accent, light and dark, WCAG 2.2 AA contrast), type scale, 4/8 px spacing, motion that
+  honors `prefers-reduced-motion`, one icon set, and a list of generic-AI-page patterns to avoid.
+- **Verified UI-foundation recommendation** — the Designer was stack-agnostic and could not suggest
+  a real library. New `references/ui-foundations.md` lists vetted options (checked with the GitHub
+  API on 2026-12-21: stars, license, last push, archived), and the Designer must re-verify each pick
+  with `WebFetch` and mark anything unchecked. The existing repo's UI stack always wins, and the
+  Architect records or overrides the recommendation. See DESIGN.md D15.
+- **`WebFetch` added to the Designer's tools** — verifying a repository needs a page read, which
+  `WebSearch` alone cannot do. The persona still cannot edit source or run commands.
+- **Sources judged, not copied** — of the four lists supplied, only OSS Charts was used as is; the
+  Untitled UI ranking (a vendor listing itself first) is a candidate list only; the Medium article
+  is member-only so just two entries were readable; the `best-ui-library` GitHub topic was dropped
+  (self-applied tag, repos under 15 stars). `picocss/pico` was excluded because it is archived.
+- **Third-party design skills are read, never run** — `ui-ux-pro-max-skill` and `taste-skill` are
+  listed for ideas only. Installing an unaudited skill or script into a run is a supply-chain risk.
+
 ## 2.6.0
 
 - **Optional `squad-designer` persona (off by default)** — UI-heavy builds had no one owning the

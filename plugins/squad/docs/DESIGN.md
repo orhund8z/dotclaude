@@ -209,6 +209,24 @@ separate switch keeps the cost with the projects that need it. The strongest cou
 drift: `design.md` is one more document that can fall out of step with the code. The `UX-n` IDs and
 the Reviewer's design-conformance check are the guard; a lean run without a designer is unchanged.
 
+### D15 — Ground the Designer in a verified reference, not in memory (2.7.0, extends D14)
+
+**Problem.** A stack-agnostic Designer cannot say "use this library", so the build falls back to
+whatever the Developer knows. Asking a model to "find the best UI repositories" at run time invites
+stale or invented answers, and it can copy a library that is archived or unmaintained.
+
+**Decision.** Keep a short, dated reference (`references/ui-foundations.md`) of options whose facts
+were checked against the GitHub API, with a rule to choose by existing stack, accessibility,
+maintenance, scope and code ownership. The Designer re-verifies each pick live and records what it
+checked. The result is a recommendation; the Architect decides. Third-party agent skills in the list
+are inspiration only and are never installed or run.
+
+**Why.** A curated, verified list gives the benefit of "best repositories" without trusting a
+star count or a model's memory. The strongest counter-argument is rot: the list ages. The date on
+the file, the six-month re-check rule and the live verification step are the guard. Open choice
+stays possible: the reference says a plain-HTML answer is valid, so the list does not push a
+library into every UI.
+
 ## Review scorecard (2.0.0 review)
 
 | Area | 1.1.0 | 2.0.0 target |
