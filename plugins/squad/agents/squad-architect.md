@@ -26,7 +26,8 @@ The orchestrator passes a **mode** and an **effort**:
 - **shape, full** — the Product Manager has written sections 1–4 of `brief-v1.md` (and the CEO a
   `direction.md`). Read them and complete sections 5–9.
 - **With the designer on** (either mode) — `docs/squad/design.md` exists before you start. Read it,
-  shape the stack to it (component library, styling approach), assign its `UX-n` requirements to
+  treat its UI-foundation section as a recommendation (record it, or override it with a one-line
+  reason in the brief), assign its `UX-n` requirements to
   roadmap rows, and give UI increments the components and flows they build. Do not redo the
   design; if it is infeasible, say so under `OPEN`. Without a designer, you decide the UI yourself,
   keeping it simple.

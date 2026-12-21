@@ -181,8 +181,9 @@ request, or at any stop point.
 **Designer** — an optional add-on, **off by default**, independent of effort and team. For a small
 UI (a form, a page, a component) the Architect and Developer decide. For a UI-heavy build — a
 multi-screen app, a dashboard, a design system, a brand-sensitive product — the Designer writes
-`design.md` (UX flows, screens and states, components, visual direction, accessibility
-requirements) in Shape, before the Architect. The Developer builds UI to it and the Reviewer checks
+`design.md` in Shape, before the Architect: UX first (journeys, information architecture, screens
+and states), then a modern token set, a verified UI-foundation recommendation drawn from
+[`references/ui-foundations.md`](./references/ui-foundations.md), and accessibility requirements. The Developer builds UI to it and the Reviewer checks
 UI diffs against it. The skill recommends it at kickoff only when the request is UI-heavy. You can
 also ask for it ("with a designer"), or add it at any stop point.
 
@@ -375,7 +376,7 @@ Templates and the Definition of Done are in [`references/`](./references/).
 |---|---|---|
 | `squad-ceo` | CEO | Shape at high effort: go/no-go, what the PoC must prove |
 | `squad-product-manager` | Product Manager | Shape at high effort: scope, acceptance criteria |
-| `squad-designer` | Designer *(optional, off by default)* | Shape, before the Architect, for UI-heavy projects: UX flows, components, visual direction |
+| `squad-designer` | Designer *(optional, off by default)* | Shape, before the Architect, for UI-heavy projects: UX first, then visual tokens and a verified UI-library recommendation |
 | `squad-architect` | Architect | Shape (all of it at medium): design + PoC/increment roadmap; reshape after feedback |
 | `squad-developer` | Developer | PoC, increments (tests with each), fixes, Harden docs |
 | `squad-reviewer` | Reviewer (+ QA) | Diff-scoped review per increment; full QA in Harden |

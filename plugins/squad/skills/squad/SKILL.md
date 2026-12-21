@@ -98,9 +98,10 @@ any profile. Pass these explicitly on **every** Agent call:
 
 ### Designer — optional, off by default
 
-The Designer (`squad-designer`) writes `design.md` — UX flows, screens and states, components, visual
-direction, accessibility requirements — so a UI-heavy build gets one coherent experience instead of
-screen-by-screen improvisation. It is a separate switch, independent of effort, team and profile.
+The Designer (`squad-designer`) works UX first, then the look. It writes `design.md` — user journeys,
+information architecture, screens and states, components, a modern token set, a verified
+UI-foundation recommendation, accessibility requirements — so a UI-heavy build gets one coherent,
+easy-to-use experience instead of screen-by-screen improvisation. It is a separate switch, independent of effort, team and profile.
 It costs one more Shape call and a handoff, which is wasted on work that has no real UI.
 
 - **Off (default).** The Architect and Developer decide the UI. This covers backend, API and CLI
@@ -116,7 +117,8 @@ It costs one more Shape call and a handoff, which is wasted on work that has no 
 When on, the Designer runs in Shape **after** the Product Manager (full team) or straight from the
 kickoff answers (lean team), and **before** the Architect. The Architect assigns the `UX-n`
 requirements to roadmap rows; the Developer builds UI increments to `design.md`; the Reviewer checks
-UI diffs against it. Store `Designer: on|off` in `STATE.md`.
+UI diffs against it. Pass the Designer the path to `references/ui-foundations.md` (vetted UI
+libraries it must verify before recommending). Store `Designer: on|off` in `STATE.md`.
 
 - **Effort ≠ risk.** Auth, payments, PII, data loss, irreversible migrations → recommend `high`
   effort or at least the **full** team or **Deep** profile at kickoff, and SecOps in Harden

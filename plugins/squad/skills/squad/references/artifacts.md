@@ -7,7 +7,7 @@ All lifecycle artifacts live under `docs/squad/` in the project being built. Dur
 docs/squad/
 ├── STATE.md               # the resume point: effort, roster, roadmap status, stop log, decisions
 ├── direction.md           # full team only: CEO go/no-go
-├── design.md              # designer on only: UX flows, screens, components, visual direction (design-v2.md on a redesign)
+├── design.md              # designer on only: journeys, IA, screens, components, tokens, UI foundation (design-v2.md on a redesign)
 ├── brief-v1.md            # scope + design + roadmap — the plan of record (shown at the `brief` stop, if chosen)
 ├── brief-v2.md            # only when scope/roadmap changes; never overwrite an approved version
 ├── threat-model.md        # Shape, security/data-sensitive designs only (SecOps)
